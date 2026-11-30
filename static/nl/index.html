@@ -23,7 +23,7 @@
 /* home-carrousel (Paul 26 sep 2026): hero-aankondigingen (lopende/komende expo + open calls)
    wisselen om de 7s (Paul koos 7 i.p.v. 5) met dezelfde .9s-fade als het wisselbeeld. Dia's gestapeld in één
    grid-cel → de hoogste dia bepaalt de hoogte, niets springt. Tabbalk = genummerde koppen;
-   een oxide haarlijn loopt vol in 12s (20 nov 2026: was 7s, op verzoek van Marian) en IS de timer (animationend → volgende dia), zodat
+   een oxide haarlijn loopt vol in 6s (28 nov 2026: was 12s, op verzoek van Paul; 20 nov 2026: was 7s, op verzoek van Marian) en IS de timer (animationend → volgende dia), zodat
    pauzeren (hover, focus, knop) de timer vanzelf stilzet. Reduced-motion: geen autoplay. */
 .dn-carr{display:grid;border-bottom:2px solid var(--ink);}
 .dn-carr>.dn-slide{grid-area:1/1;border-bottom:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;}
@@ -37,7 +37,7 @@
 .dn-carr__tab.aan{color:var(--ink);}
 .dn-carr__tab.aan .k{color:var(--accent);}
 .dn-carr__tab::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--accent);}
-.dn-carr__tab.aan::before{animation:dn-vul 12s linear forwards;}
+.dn-carr__tab.aan::before{animation:dn-vul 6s linear forwards;}
 .dn-carr.pauze .dn-carr__tab.aan::before{animation-play-state:paused;}
 @keyframes dn-vul{from{width:0}to{width:100%}}
 .dn-carr__pp{flex:0 0 58px;background:none;border:0;cursor:pointer;color:var(--ink);font-family:var(--font-ui);font-size:13px;font-weight:700;}
@@ -237,6 +237,13 @@ img[src*="/images/team-"]{width:180px;height:180px;border-radius:50%;object-fit:
 <p style="max-width:46ch;margin-bottom:26px">Elke fabel begint met een woord, en soms wordt dat woord een wezen. De Franse kunstenaar Monsieur Térez bevolkt de galerie met Humanimals: tedere, excentrieke wezens tussen mens en dier, elk met een eigen miniatuurfabel. Schilderijen, sculpturen, textielwerken, installaties en participatieve ervaringen, voor bezoekers van alle leeftijden.</p>
 <a class="dn-btn" id="dn-hero-btn" href="expo/humanimality.html">Meer info</a></div>
 <div class="dn-hero__img"><img src="/_assets/images/expo/humanimality/affiche-humanimality.jpg" alt="Humanimality"></div></div>
+<div class="dn-hero dn-slide" role="group" aria-roledescription="dia"><div class="dn-hero__txt">
+<div class="dn-eyebrow" style="margin-bottom:18px">Nu te beluisteren</div>
+<h2 class="dn-h1">Vestiges</h2>
+<div class="dn-serif-it" style="font-size:21px;margin:20px 0 24px"><a href="kunstenaar/robrecht-kessels.html">Robrecht Kessels</a></div>
+<p style="max-width:46ch;margin-bottom:26px">Je kan de muziek online beluisteren en de EP aanschaffen via onze shop.</p>
+<p style="margin:0;display:flex;gap:12px;flex-wrap:wrap"><a class="dn-btn" href="https://ditto.fm/vestiges-robrecht-kessels" target="_blank" rel="noopener">Luister</a><a class="dn-btn dn-btn--ghost" href="shop/vestiges-lp.html">Koop</a><a class="dn-btn dn-btn--ghost" href="event/vestiges-release.html">Meer info</a></p></div>
+<div class="dn-hero__img"><img src="/_assets/images/event/vestiges-release/vestiges-release-affiche-final.jpg" alt="Vestiges — Robrecht Kessels"></div></div>
 <div class="dn-hero dn-slide aan" data-eind="2026-11-18" role="group" aria-roledescription="dia"><div class="dn-hero__txt">
 <div class="dn-eyebrow" style="margin-bottom:18px">Open call · deadline 18.11.26<span class="dn-oc-dagen" data-eind="2026-11-18" style="color:var(--ink)"></span></div>
 <h2 class="dn-h1">Humain, trop humain</h2>
@@ -245,7 +252,7 @@ img[src*="/images/team-"]{width:180px;height:180px;border-radius:50%;object-fit:
 <a class="dn-btn" href="opencall.html">Lees de oproep</a></div>
 <div class="dn-hero__img"><img src="/_assets/images/site/opencall-affiche.jpg" alt="Open call — Humain, trop humain"></div></div>
 
-<div class="dn-hero dn-slide dn-hf-slide" data-eind="2026-12-18" role="group" aria-roledescription="dia"><div class="dn-hero__txt"> <div class="dn-eyebrow" style="margin-bottom:18px">Winactie · tot 18.12.26</div> <h2 class="dn-h1">De grote jacht op de Happy Faces</h2> <div class="dn-serif-it" style="font-size:21px;margin:20px 0 24px"><a href="kunstenaar/monsieur-terez.html">Monsieur Térez</a></div> <p style="max-width:46ch;margin-bottom:26px">Monsieur Térez verstopte 30 Happy Faces in Gent. Fotografeer er minstens 5 en maak kans op een van zijn risografieën. Winnaars worden bekendgemaakt via Instagram, of per mail wanneer we hun adres hebben.</p> <a class="dn-btn" href="happy-faces.html">Doe mee</a></div> <div class="dn-hero__img"><img src="/nl/happy-faces-img/fofi-la-camelopardalis.jpg" alt="FOFI, La Camelopardalis"></div></div> <div class="dn-carr__nav" role="tablist"><button type="button" class="dn-carr__tab" role="tab" data-i="0"><span class="n">01</span><span class="k">Open call</span><span class="t">Humain, trop humain</span></button><button type="button" class="dn-carr__tab" role="tab" data-i="1"><span class="n">02</span><span class="k">Winactie</span><span class="t">Happy Faces</span></button><button type="button" class="dn-carr__tab" role="tab" data-i="2"><span class="n">03</span><span class="k">Nu te zien</span><span class="t">Humanimality</span></button><button type="button" class="dn-carr__pp" aria-label="Pauzeer" data-pauze="Pauzeer" data-speel="Speel af">❙❙</button></div></section>
+<div class="dn-hero dn-slide dn-hf-slide" data-eind="2026-12-18" role="group" aria-roledescription="dia"><div class="dn-hero__txt"> <div class="dn-eyebrow" style="margin-bottom:18px">Winactie · tot 18.12.26</div> <h2 class="dn-h1">De grote jacht op de Happy Faces</h2> <div class="dn-serif-it" style="font-size:21px;margin:20px 0 24px"><a href="kunstenaar/monsieur-terez.html">Monsieur Térez</a></div> <p style="max-width:46ch;margin-bottom:26px">Monsieur Térez verstopte 30 Happy Faces in Gent. Fotografeer er minstens 5 en maak kans op een van zijn risografieën. Winnaars worden bekendgemaakt via Instagram, of per mail wanneer we hun adres hebben.</p> <a class="dn-btn" href="happy-faces.html">Doe mee</a></div> <div class="dn-hero__img"><img src="/nl/happy-faces-img/fofi-la-camelopardalis.jpg" alt="FOFI, La Camelopardalis"></div></div> <div class="dn-carr__nav" role="tablist"><button type="button" class="dn-carr__tab" role="tab" data-i="0"><span class="n">01</span><span class="k">Nu te beluisteren</span><span class="t">Vestiges</span></button><button type="button" class="dn-carr__tab" role="tab" data-i="0"><span class="n">01</span><span class="k">Open call</span><span class="t">Humain, trop humain</span></button><button type="button" class="dn-carr__tab" role="tab" data-i="1"><span class="n">02</span><span class="k">Winactie</span><span class="t">Happy Faces</span></button><button type="button" class="dn-carr__tab" role="tab" data-i="2"><span class="n">03</span><span class="k">Nu te zien</span><span class="t">Humanimality</span></button><button type="button" class="dn-carr__pp" aria-label="Pauzeer" data-pauze="Pauzeer" data-speel="Speel af">❙❙</button></div></section>
 
 <script>(function(){var c=document.getElementById('dn-carr');if(!c)return;var sl=[].slice.call(c.querySelectorAll('.dn-slide'));sl.push(sl.shift());var tb=[].slice.call(c.querySelectorAll('.dn-carr__tab')),pp=c.querySelector('.dn-carr__pp');var v=new Date(),vd=v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
 [].slice.call(c.querySelectorAll('.dn-oc-dagen')).forEach(function(e){var n=Math.ceil((new Date(e.getAttribute('data-eind')+'T23:59:59')-new Date())/864e5);if(n>1)e.textContent=' · '+"nog "+n+' '+"dagen";else if(n>=0)e.textContent=' · '+"laatste dag!";});
