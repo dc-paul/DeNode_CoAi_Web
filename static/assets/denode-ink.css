@@ -21,8 +21,8 @@
 :root{
   /* kleur */
   --ink:#0e0e0c;        /* bijna-zwart — tekst, banden, knoppen */
-  --paper:#f4f1ea;      /* warm bone — hoofdachtergrond */
-  --paper2:#eae5da;     /* iets dieper papier — secties, beeldvlakken */
+  --paper:#faf8f3;      /* warm bone — hoofdachtergrond (lichter, Paul 2/12/2026; was #f4f1ea) */
+  --paper2:#f0ece3;     /* iets dieper papier — secties, beeldvlakken (lichter, 2/12/2026; was #eae5da) */
   --white:#ffffff;
   --muted:#6f6a5e;      /* labels, secundaire tekst — verdiept voor leesbaarheid/contrast op bone (WCAG AA, 10 jul 2026) */
   --line:#d8d2c6;       /* hairlines, randen */
@@ -60,11 +60,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .dn-h3{font-family:var(--font-display);font-weight:500;font-size:24px;text-transform:uppercase;line-height:1;}
 .dn-lead{font-family:var(--font-serif);font-size:24px;line-height:1.5;color:#26251f;}
 .dn-serif-it{font-family:var(--font-serif);font-style:italic;}
+.dn-byline{font-family:var(--font-serif);font-style:italic;font-size:18px;margin-top:6px;}
 .dn-eyebrow{font-family:var(--font-ui);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent);}
 .dn-kicker{font-family:var(--font-ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 
 /* ---------- 4. HEADER · NAV · TAALWISSEL ---------- */
-.dn-header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+.dn-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
 .dn-navrow{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
 .dn-brand img{width:132px;}
 .dn-nav{display:flex;align-items:center;gap:26px;}
@@ -124,7 +125,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .dn-card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .dn-card .dates{font-family:var(--font-ui);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;}
 .dn-card h3{font-family:var(--font-display);font-weight:500;font-size:22px;text-transform:uppercase;line-height:1;margin:7px 0 4px;}
-.dn-card .who{font-family:var(--font-serif);font-style:italic;font-size:17px;color:#45433a;}
+.dn-card .who{font-family:var(--font-serif);font-style:italic;font-size:18px;color:#45433a;}
 /* Uitgelicht (nu te zien) — full-width split */
 .dn-card--now{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;border:2px solid var(--ink);}
 .dn-card--now .thumb{aspect-ratio:auto;margin:0;min-height:300px;}
@@ -178,4 +179,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* ---------- 13. PLACEHOLDER-BEELDVLAK (mockup-hulp) ---------- */
 .dn-imgslot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#e4ded2 0 22px,#e9e3d8 22px 44px);}
-.dn-imgslot span{font-family:var(--font-ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a49d8d;border:1px solid #cfc8ba;padding:8px 14px;background:rgba(244,241,234,.6);}
+.dn-imgslot span{font-family:var(--font-ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a49d8d;border:1px solid #cfc8ba;padding:8px 14px;background:color-mix(in srgb,var(--paper) 60%,transparent);}
+
+/* Lichtere achtergrond (Paul 2/12/2026, Marian-ronde): datums in nieuwsbrieflijst op var(--muted) voor contrast; body-prefix wint van de inline paginaregel. */
+body .dn-nblijst .d{color:var(--muted);}
