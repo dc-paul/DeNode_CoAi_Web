@@ -3,6 +3,7 @@
 Eén regel per wijziging die live gaat (nieuwste bovenaan): datum, wat, pagina's, PR/commit, Juno-change(s), akkoord.
 Afgeleid van GitHub main; de Memex (DEPLOY-notitie, "Wijzigingslog site") volgt.
 
+- 2026-12-06 · Huisstijl live verbeterd (eerste wijziging via het stramien): Ganda → G.AN.D.A.; NL-tijden 19u30 → 19:30u; EN am/pm → 24-uursnotatie; 'Over de/About the Curator' → curator (feitenvak-labels en functietitels ongemoeid); webshopprijzen '€ 39' → '39 EUR (btw incl.)' / '(TVA incl.)' / '(VAT incl.)', verzendkosten en deelname-/presentatieprijzen als 'N EUR' · 123 bestanden NL/FR/EN (pagina's + zoek-index) · PR fix/huisstijl-2026-12-06 · staging na merge; productie na Pauls OK in de chat · Paul t1168u (antwoord t1168s6500)
 - 2026-12-06 · Stramien actief: deploy.yml (main → staging; productie alleen na Pauls OK in de chat), Instagram-feed alleen assets/ig, prune-stap uit deploy-staging.yml, baseline-tag live-20261206-baseline = 85c7b656 · geen sitewijziging · Paul t1168u, t1171u
 - 2026-12-06 · G.AN.D.A.-kaart op de homepage: zin "G.AN.D.A. is afgelopen, maar de galerie blijft open." in de agendakaart, balk weg (NL/FR/EN) · {nl,fr,en}/index.html · 85c7b656 · prod #557, staging #209 · Paul t1166u
 - 2026-12-06 · G.AN.D.A.-terugblik met AVS-reportage (Rambla-speler, poster Hilde Van Canneyt) + tijdelijke homepagebalk · {nl,fr,en}/event/ganda-2026.html, {nl,fr,en}/index.html, 2 beelden · 62f0ebbd · prod #556, staging #208 · Paul t1165u
