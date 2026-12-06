@@ -1,0 +1,81 @@
+# VOORSTEL (6/12/2026) — vervangt .github/workflows/deploy.yml na akkoord van Paul.
+# Eén deploypad voor www.denode.be: main → staging → (goedkeuring) → productie.
+# Juno-deploy via OIDC zoals nu (geen sleutels in de repo).
+name: Deploy (stramien)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reden:
+        description: "Waarom handmatig (noodgreep)? Verwijs naar het bericht van Paul."
+        required: true
+
+concurrency:
+  group: denode-deploy
+  cancel-in-progress: false   # nooit twee deploys tegelijk
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Wijzigingslog bijgewerkt?
+        run: |
+          # elke commit op main die static/ wijzigt (behalve de Instagram-feed) moet CHANGELOG-site.md mee wijzigen
+          BASE=$(git describe --tags --abbrev=0 --match "live-*" 2>/dev/null || git rev-parse HEAD~1)
+          if git diff --name-only "$BASE" HEAD | grep '^static/' | grep -v '^static/assets/ig/' | grep -q .; then
+            git diff --name-only "$BASE" HEAD | grep -qx 'docs/stramien/CHANGELOG-site.md' \
+              || { echo "::error::static/ gewijzigd zonder regel in docs/stramien/CHANGELOG-site.md"; exit 1; }
+          fi
+      - name: Inhoudscontrole (geen controlebalk, geen interne notities, huisstijl)
+        run: node docs/stramien/scripts/stramien-guard.mjs lint static
+      - name: Drift-controle productie == laatste live-tag
+        run: |
+          git worktree add /tmp/live-ref "$(git describe --tags --abbrev=0 --match 'live-*')"
+          node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be /tmp/live-ref/static
+
+  staging:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: { id-token: write }
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Deploy staging (alleen gewijzigde bestanden, nooit prune/clear)
+        uses: junobuild/juno-action@main
+        with: { args: hosting deploy --mode staging }
+      - name: Staging == main?
+        run: node docs/stramien/scripts/stramien-guard.mjs drift https://uaw2u-wqaaa-aaaal-as2cq-cai.icp0.io static
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: write }
+    environment: production      # GitHub Environment met verplichte goedkeuring door Paul
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Laatste drift-controle vlak vóór productie
+        run: |
+          git worktree add /tmp/live-ref "$(git describe --tags --abbrev=0 --match 'live-*')"
+          node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be /tmp/live-ref/static
+      - name: Deploy productie (alleen gewijzigde bestanden, nooit prune/clear)
+        uses: junobuild/juno-action@main
+        with: { args: hosting deploy }
+      - name: Productie == main?
+        run: node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be static
+      - name: Publicatie markeren (nieuwe tag, nooit force-push)
+        run: |
+          T="live-$(date -u +%Y%m%dT%H%MZ)"
+          git tag "$T" HEAD && git push origin "refs/tags/$T"

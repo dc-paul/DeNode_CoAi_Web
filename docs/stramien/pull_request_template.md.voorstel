@@ -1,0 +1,12 @@
+<!-- VOORSTEL (6/12/2026): wordt .github/pull_request_template.md na akkoord -->
+## Wat verandert er op www.denode.be?
+
+## Bron / akkoord
+- Bericht van Paul (id of datum): 
+
+## Checklist
+- [ ] NL, FR en EN samen aangepast
+- [ ] Regel toegevoegd in `docs/stramien/CHANGELOG-site.md`
+- [ ] Huisstijl: G.AN.D.A., www.denode.be, jaartal bij elke datum, 24u-notatie, bijschrift onder het beeld, NL in u-vorm
+- [ ] Bekeken op staging (desktop 1440 en mobiel 390)
+- [ ] Memex: regel in Wiki/Log/Log-JJJJ-MM.md (door de bot die de wijziging deed)

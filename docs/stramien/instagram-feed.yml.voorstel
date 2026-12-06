@@ -1,0 +1,17 @@
+# VOORSTEL (6/12/2026) — aanvulling op .github/workflows/instagram-feed.yml.
+# Enige wijziging: vóór "Deploy to Juno (production)" dezelfde drift-controle als deploy.yml,
+# en na de deploy de tag live verplaatsen. Zo kan de feed-deploy nooit een afwijkende productie
+# (bv. een niet-gecommitte files-only wijziging) stil overschrijven of maskeren.
+#
+#      - name: Drift-controle productie == laatste live-tag
+#        if: env.FEED_CHANGED == '1'
+#        run: |
+#          git fetch --tags origin
+#          git worktree add /tmp/live-ref "$(git describe --tags --abbrev=0 --match 'live-*')"
+#          node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be /tmp/live-ref/static --negeer assets/ig/
+#
+#      - name: Deploy to Juno (production)     # bestaande stap, ongewijzigd
+#
+#      - name: Publicatie markeren (nieuwe tag, nooit force-push)
+#        if: env.FEED_CHANGED == '1'
+#        run: T="live-$(date -u +%Y%m%dT%H%MZ)"; git tag "$T" HEAD && git push origin "refs/tags/$T"

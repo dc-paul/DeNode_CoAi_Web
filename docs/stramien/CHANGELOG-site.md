@@ -1,0 +1,17 @@
+# Wijzigingslog www.denode.be
+
+Eén regel per wijziging die live gaat (nieuwste bovenaan): datum, wat, pagina's, PR/commit, Juno-change(s), akkoord.
+Afgeleid van GitHub main; de Memex (DEPLOY-notitie, "Wijzigingslog site") volgt.
+
+- 2026-12-06 · G.AN.D.A.-kaart op de homepage: zin "G.AN.D.A. is afgelopen, maar de galerie blijft open." in de agendakaart, balk weg (NL/FR/EN) · {nl,fr,en}/index.html · NOG NIET LIVE (klaar; pmbp16 offline) · Paul t1166u
+- 2026-12-06 · G.AN.D.A.-terugblik met AVS-reportage (Rambla-speler, poster Hilde Van Canneyt) + tijdelijke homepagebalk · {nl,fr,en}/event/ganda-2026.html, {nl,fr,en}/index.html, 2 beelden · 62f0ebbd · prod #556, staging #208 · Paul t1165u
+- 2026-12-02 · Marian-ronde: lichtere achtergrond sitewide, Hilde Van Canneyt terug in Team, allesgut-persbericht gearchiveerd · PR #16 (cf78a8ad) · Paul t1077u
+- 2026-11-30 · Vestiges in verleden tijd + foto's + homepage-carrousel 6s · files-only prod #544 · PR #15 (65de023a) · Paul 30/11
+- 2026-11-26 · Correcties Marian Decroos: artikelkoppen met auteursregel, credits "© naam", carrouseltab 17px, Prof. Em. Freddy Decreus · a9af37bc · Paul t945u/t947u/t975u
+- 2026-11-22 · Teampagina Mieke Van Loo (NL/FR/EN), medestichter · PR #12, #13
+- 2026-11-20 · Marian 20/11: ai-universe-link, uitleg agenda-abonnement · PR #10
+- 2026-11-18 · Open call HTH gesloten; Vestiges volzet + bestel-de-plaat · PR #6–#9
+- 2026-11-13–16 · Nieuwsbrief november online (NL/FR/EN) + correcties · meerdere commits [skip ci]
+- 2026-11-05 · Marian-correcties + beslissingen Paul; footer zonder straatadres; Marian in medewerkers · 8328822d, c1a731f2, f625d702
+- 2026-10-29 · Menu Collect → Edities; mobiel menu = desktop (7 items) · 74eb03fe
+- 2026-10-26 · Happy Faces, homepage-dia, vertalingen (LET OP: deze deploy zette de controlebalk op prod) · 177ab515
