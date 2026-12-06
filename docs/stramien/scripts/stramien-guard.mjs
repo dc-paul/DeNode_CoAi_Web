@@ -6,10 +6,9 @@
 //       <basis-url> serveert. Exit 1 bij één afwijking: dan deployde iemand buiten het stramien,
 //       of is de vorige publicatie niet volledig. Altijd negeren: assets/ig/ (Instagram-Action).
 //   node stramien-guard.mjs lint <map>
-//       Weigert (exit 1): interne notities (waakhond), "Collect" in de navigatie.
-//       Waarschuwt (exit 0): huisstijlpunten die Paul vastlegde, en de BEKENDE BASELINE-UITZONDERING
-//       controlebalk (id="dn-ctl") + map /_controle/ (stond al live op 6/12/2026; Paul besliste
-//       nog niet over verwijderen). Zodra Paul beslist: naar WEIGER verplaatsen.
+//       Weigert (exit 1): controlebalk (id="dn-ctl") of /_controle/ in de site (Paul 6/12/2026 t1172s6514:
+//       van live gehaald; archief in archief/controle-20261206/), interne notities (waakhond), "Collect" in de navigatie.
+//       Waarschuwt (exit 0): huisstijlpunten die Paul vastlegde.
 //
 // Geen afhankelijkheden; Node 18+ (fetch). Leest alleen, schrijft niets.
 import fs from "node:fs";
@@ -58,13 +57,10 @@ async function drift(basis, dir, negeer) {
 
 function lint(dir) {
   const WEIGER = [
+    [/id="dn-ctl"/, "controlebalk-element (Paul 15/9 en 6/12/2026: nooit op www.denode.be)"],
+    [/\/_controle\//, "verwijzing naar /_controle/"],
     [/\[!(question|info|important)|Aanname \(|confidence:|Paul-(aanlevering|bevestiging|instructie|go)|Memex|_niet-publiceren|NEVER SEND|vertaal-content\.mjs/, "interne notitie (publicatie-waakhond)"],
     [/<li><a href="[^"]*shop\.html">Collect<\/a><\/li>/, "menu-item 'Collect' (sinds 29/10/2026: Edities/Éditions/Editions)"],
-  ];
-  // Bekende baseline-uitzondering (6/12/2026): waarschuwen, niet blokkeren.
-  const BASELINE = [
-    [/id="dn-ctl"/, "BASELINE-UITZONDERING controlebalk-element (Paul 15/9/2026: hoort niet op www.denode.be; beslissing verwijderen open)"],
-    [/\/_controle\//, "BASELINE-UITZONDERING verwijzing naar /_controle/"],
   ];
   const WAARSCHUW = [
     [/\bGanda\b|\bGANDA\b|G\.A\.N\.D\.A/, "schrijfwijze G.AN.D.A."],
@@ -76,12 +72,12 @@ function lint(dir) {
   ];
   const fouten = [], waarsch = new Map();
   for (const p of lijst(dir)) {
-    if (p.startsWith("_controle/")) { waarsch.set("BASELINE-UITZONDERING map /_controle/ (bestanden)", (waarsch.get("BASELINE-UITZONDERING map /_controle/ (bestanden)") || 0) + 1); continue; }
+    if (p.startsWith("_controle/")) { fouten.push(`${p}: map /_controle/ hoort niet op de site`); continue; }
     if (!/\.(html|json|xml|ics|txt)$/.test(p) || p.startsWith("assets/ig/")) continue;
     const ruw = fs.readFileSync(path.join(dir, p), "utf8");
-    for (const [re, why] of BASELINE) if (re.test(ruw)) waarsch.set(why, (waarsch.get(why) || 0) + 1);
+    for (const [re, why] of WEIGER.slice(0, 2)) if (re.test(ruw)) fouten.push(`${p}: ${why}`);
     const t = ruw.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<script[\s\S]*?<\/script>/g, "");
-    for (const [re, why] of WEIGER) if (re.test(t)) fouten.push(`${p}: ${why}`);
+    for (const [re, why] of WEIGER.slice(2)) if (re.test(t)) fouten.push(`${p}: ${why}`);
     for (const [re, why] of WAARSCHUW) if (re.test(t)) waarsch.set(why, (waarsch.get(why) || 0) + 1);
   }
   for (const [why, n] of waarsch) console.log(`  ⚠ ${why}: ${n} bestanden`);

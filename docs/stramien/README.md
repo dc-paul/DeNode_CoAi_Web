@@ -15,8 +15,8 @@ Kort:
 7. Wijkt productie af van de laatste `live-*`-tag (iemand deployde buiten het stramien), dan stopt elke deploy.
 8. Nooit: `juno hosting prune`/`--clear`, `deploy*.sh`, `rsync --delete` naar de site, force-push, lokale deploys vanaf een laptop. De Instagram-cron publiceert alleen `static/assets/ig/`.
 
-Bekende baseline-uitzondering: de verborgen controlebalk (`id="dn-ctl"`, 453 pagina's) en `static/_controle/` (7 bestanden)
-stonden op 6/12/2026 al live. De guard waarschuwt erover maar blokkeert niet, tot Paul over verwijderen beslist.
+Controlebalk en `/_controle/`: op 6/12/2026 van de site gehaald (Paul t1172s6514). De guard weigert ze voortaan.
+Archief en terugzetten op staging: `archief/controle-20261206/README.md`.
 
 Bestanden:
 - `.github/workflows/deploy.yml` — main → staging; productie via workflow_dispatch met akkoord; tag `live-*`.
