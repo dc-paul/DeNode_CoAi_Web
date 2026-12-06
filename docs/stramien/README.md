@@ -3,7 +3,7 @@
 Akkoord Paul: t1168u (stramien goedgekeurd), t1171u (Paul gaat zelf niet in GitHub; hij vraagt alles in de chat aan de bot).
 
 Volledige uitleg (NL, stap voor stap): Memex
-`Outputs/Projects/DeNode New Collaborative AI Website/STRAMIEN — wijzigen en publiceren (actief sinds 2026-12-06).md`.
+`Outputs/Projects/DeNode New Collaborative AI Website/STRAMIEN — wijzigen en publiceren (voorstel 2026-12-06).md` (bestandsnaam behouden voor de links; inhoud = actieve werkwijze).
 
 Kort:
 1. Eén bron: `main` van deze repo (`static/`). De laatste tag `live-*` = wat op www.denode.be staat.
