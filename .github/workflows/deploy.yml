@@ -1,28 +1,111 @@
-name: Deploy to Juno
+# STRAMIEN wijzigen en publiceren — ACTIEF sinds 6/12/2026 (akkoord Paul t1168u, aangepast t1171u).
+# Eén deploypad voor www.denode.be:
+#   1. merge naar main  -> automatisch: controle + deploy STAGING (geen productie!)
+#   2. productie        -> alleen via "Run workflow" (workflow_dispatch), gestart door de bot
+#                          NA Pauls uitdrukkelijke akkoord in de chat; het akkoordbericht is verplichte input
+#                          en komt in de live-tag en in de run-samenvatting.
+# Juno-deploy via OIDC (geen sleutels in de repo). Alleen gewijzigde bestanden; nooit prune/clear/delete.
+name: Deploy (stramien)
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      doel:
+        description: "staging of productie"
+        type: choice
+        options: [staging, productie]
+        default: staging
+      akkoord:
+        description: "Verplicht voor productie: referentie naar Pauls akkoord in de chat (bv. 't1180u — \"zet live\" 6/12/2026 21:05)"
+        required: false
+        default: ""
+
+concurrency:
+  group: denode-deploy
+  cancel-in-progress: false   # nooit twee deploys tegelijk
 
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
     steps:
-      - name: Check out the repo
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          registry-url: 'https://registry.npmjs.org'
+        with: { node-version: 24 }
+      - name: Akkoord aanwezig voor productie?
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.doel == 'productie' }}
+        env:
+          AKKOORD: ${{ inputs.akkoord }}
+        run: |
+          [ "${#AKKOORD}" -ge 4 ] || { echo "::error::Productie zonder referentie naar Pauls akkoord in de chat: geweigerd."; exit 1; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Productie alleen vanaf main."; exit 1; }
+      - name: Wijzigingslog bijgewerkt?
+        run: |
+          # wijzigt static/ (behalve de Instagram-feed) sinds de laatste live-tag, dan moet CHANGELOG-site.md mee wijzigen
+          BASE=$(git describe --tags --abbrev=0 --match "live-*" 2>/dev/null || git rev-parse HEAD~1)
+          if git diff --name-only "$BASE" HEAD | grep '^static/' | grep -v '^static/assets/ig/' | grep -q .; then
+            git diff --name-only "$BASE" HEAD | grep -qx 'docs/stramien/CHANGELOG-site.md' \
+              || { echo "::error::static/ gewijzigd zonder regel in docs/stramien/CHANGELOG-site.md"; exit 1; }
+          fi
+      - name: Inhoudscontrole (interne notities, menu, huisstijl)
+        run: node docs/stramien/scripts/stramien-guard.mjs lint static
+      - name: Drift-controle productie == laatste live-tag
+        run: |
+          git worktree add /tmp/live-ref "$(git describe --tags --abbrev=0 --match 'live-*')"
+          node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be /tmp/live-ref/static
 
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Deploy to Juno
+  staging:
+    needs: check
+    if: ${{ github.event_name == 'push' || inputs.doel == 'staging' }}
+    runs-on: ubuntu-latest
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Deploy staging (alleen gewijzigde bestanden, nooit prune/clear)
         uses: junobuild/juno-action@main
-        with:
-          args: hosting deploy
+        with: { args: hosting deploy --mode staging }
+      - name: Staging == main?
+        run: node docs/stramien/scripts/stramien-guard.mjs drift https://uaw2u-wqaaa-aaaal-as2cq-cai.icp0.io static
+      - name: Samenvatting
+        run: |
+          echo "### Staging bijgewerkt naar ${GITHUB_SHA::8}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Bekijk: https://uaw2u-wqaaa-aaaal-as2cq-cai.icp0.io/nl/index.html — productie pas na Pauls akkoord in de chat." >> "$GITHUB_STEP_SUMMARY"
+
+  production:
+    needs: check
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.doel == 'productie' }}
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Staging toont exact deze versie? (Paul keurde wat op staging stond)
+        run: node docs/stramien/scripts/stramien-guard.mjs drift https://uaw2u-wqaaa-aaaal-as2cq-cai.icp0.io static
+      - name: Laatste drift-controle vlak vóór productie
+        run: |
+          git worktree add /tmp/live-ref "$(git describe --tags --abbrev=0 --match 'live-*')"
+          node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be /tmp/live-ref/static
+      - name: Deploy productie (alleen gewijzigde bestanden, nooit prune/clear)
+        uses: junobuild/juno-action@main
+        with: { args: hosting deploy }
+      - name: Productie == main?
+        run: node docs/stramien/scripts/stramien-guard.mjs drift https://www.denode.be static
+      - name: Publicatie markeren (nieuwe tag met akkoord, nooit force-push)
+        env:
+          AKKOORD: ${{ inputs.akkoord }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          T="live-$(date -u +%Y%m%dT%H%MZ)"
+          git tag -a "$T" -m "Productie ${GITHUB_SHA::8}. Akkoord Paul: $AKKOORD" HEAD
+          git push origin "refs/tags/$T"
+          echo "### Productie = ${GITHUB_SHA::8} (tag $T)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Akkoord Paul: $AKKOORD" >> "$GITHUB_STEP_SUMMARY"
