@@ -2,7 +2,7 @@ name: Refresh Instagram feed
 
 # Haalt elke 8 uur de laatste 6 posts van @denode_foundation op via de Instagram
 # Graph API, slaat de thumbnails lokaal op in static/assets/ig/ (same-origin op de
-# Juno-site), commit ze, en deployt de site naar de PRODUCTIE-satelliet.
+# Juno-site), commit ze, en deployt ALLEEN die feedbestanden naar de PRODUCTIE-satelliet (stramien).
 # Self-contained: hangt NIET af van deploy.yml en NIET van ethereum.be.
 #
 # Vereiste GitHub Secrets (repo dc-paul/DeNode_CoAi_Web):
@@ -78,7 +78,19 @@ jobs:
         if: env.FEED_CHANGED == '1'
         run: npm ci
 
-      - name: Deploy to Juno (production)
+      # STRAMIEN (6/12/2026): de feed publiceert ALLEEN static/assets/ig/ (files-only), zodat
+      # gemergde maar nog niet goedgekeurde wijzigingen op main nooit via deze cron live gaan.
+      # Juno uploadt alleen gewijzigde bestanden en verwijdert nooit iets.
+      - name: Alleen de feed klaarzetten (ig-only)
+        if: env.FEED_CHANGED == '1'
+        run: |
+          mkdir -p ig-only/assets
+          cp -a static/assets/ig ig-only/assets/
+          sed -i 's#source: "dist"#source: "ig-only"#; s#predeploy: \["npm run build"\]#predeploy: []#' juno.config.ts
+          grep -q 'source: "ig-only"' juno.config.ts && grep -q 'predeploy: \[\]' juno.config.ts
+          find ig-only -type f | sort
+
+      - name: Deploy to Juno (production, alleen assets/ig)
         if: env.FEED_CHANGED == '1'
         uses: junobuild/juno-action@main
         with:
